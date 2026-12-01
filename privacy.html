@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>プライバシーポリシー｜こよコール</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="legal-body">
+  <main class="legal-page">
+    <p class="eyebrow">PRIVACY</p>
+    <h1>プライバシーポリシー</h1>
+    <p>最終更新日：2026年12月2日</p>
+
+    <h2>このサイトについて</h2>
+    <p>「こよコール」は、博衣こよりさんの楽曲を練習するためのファン制作サイトです。アカウント登録や独自のアクセス解析はありません。</p>
+
+    <h2>ブラウザー内に保存する情報</h2>
+    <p>練習区間ごとの習得状況と、このポリシーへの同意状態を、利用中のブラウザーのlocalStorageに保存します。これらの情報はサイト運営者のサーバーには送信されず、保存したブラウザー内でのみ利用されます。習得状況はサイトの「記録をリセット」ボタンで削除できます。同意状態は下のボタンで取り消せます。</p>
+
+    <h2>YouTube IFrame Player API</h2>
+    <p>同意後にYouTube IFrame Player APIを読み込み、公式動画を埋め込み表示します。プレーヤーの読み込み・再生時には、動画の表示や再生に必要な情報がYouTube / Googleに送信されます。YouTubeのプレーヤーはCookie等を使用したり、YouTube / Googleが広告を表示したりする場合があります。このサイトが独自の広告を配信することはありません。詳しくは<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Googleプライバシーポリシー</a>および<a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer">YouTube利用規約</a>をご確認ください。</p>
+
+    <h2>ホスティング</h2>
+    <p>このサイトはGitHub Pagesで配信する予定です。ページへのアクセスに伴う情報の処理については、<a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement" target="_blank" rel="noopener noreferrer">GitHubプライバシーに関する声明</a>をご確認ください。</p>
+
+    <h2>ポリシーの変更</h2>
+    <p>サイトの機能や適用される条件が変わった場合、このページを更新します。変更後は、改めて同意を求めることがあります。</p>
+
+    <button id="withdraw-consent" class="secondary-button" type="button">同意を取り消してトップへ戻る</button>
+    <p id="withdraw-message" class="legal-note" role="status"></p>
+    <a class="legal-back" href="index.html">← 練習サイトへ戻る</a>
+  </main>
+  <script>
+    document.querySelector("#withdraw-consent").addEventListener("click", () => {
+      try {
+        localStorage.removeItem("koyori-call-practice:policy-accepted:v1");
+        window.location.href = "index.html";
+      } catch {
+        document.querySelector("#withdraw-message").textContent = "ブラウザーの保存領域を利用できないため、同意状態を削除できませんでした。";
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+{
+  "song": {
+    "id": "oshitara-hikenai-koi-deshita",
+    "title": "推したら引けない恋でした",
+    "artist": "博衣こより",
+    "youtubeVideoId": "Cl3LkvJkQzQ"
+  },
+  "sections": [
+    { "id": "section-1", "label": "区間1", "start": 0, "end": 91 },
+    { "id": "section-2", "label": "区間2", "start": 91, "end": 136 },
+    { "id": "section-3", "label": "区間3", "start": 136, "end": 175 }
+  ],
+  "calls": [
+    { "id": "call-01", "start": 4, "end": 5, "sectionId": "section-1", "text": "ハイ！" },
+    { "id": "call-02", "start": 6, "end": 7, "sectionId": "section-1", "text": "ハイ！" },
+    { "id": "call-03", "start": 12, "end": 13, "sectionId": "section-1", "text": "ハイ！" },
+    { "id": "call-04", "start": 21, "end": 23, "sectionId": "section-1", "text": "推せ！推せ！推せ！" },
+    { "id": "call-05", "start": 49, "end": 50, "sectionId": "section-1", "text": "ハイ！" },
+    { "id": "call-06", "start": 51, "end": 52, "sectionId": "section-1", "text": "ハイ！" },
+    { "id": "call-07", "start": 53, "end": 54, "sectionId": "section-1", "text": "好きー！" },
+    { "id": "call-08", "start": 54, "end": 55, "sectionId": "section-1", "text": "好きー！" },
+    { "id": "call-09", "start": 57, "end": 58, "sectionId": "section-1", "text": "ハイ！" },
+    { "id": "call-10", "start": 59, "end": 60, "sectionId": "section-1", "text": "ハイ！" },
+    { "id": "call-11", "start": 62, "end": 63, "sectionId": "section-1", "text": "ハイ！" },
+    { "id": "call-12", "start": 67, "end": 68, "sectionId": "section-1", "text": "愛！" },
+    { "id": "call-13", "start": 70, "end": 71, "sectionId": "section-1", "text": "ハイ！" },
+    { "id": "call-14", "start": 72, "end": 73, "sectionId": "section-1", "text": "ハイ！" },
+    { "id": "call-15", "start": 78, "end": 79, "sectionId": "section-1", "text": "ハイ！" },
+    { "id": "call-16", "start": 89, "end": 90, "sectionId": "section-1", "text": "KoZMy！" },
+    { "id": "call-17", "start": 117, "end": 118, "sectionId": "section-2", "text": "ハイ！" },
+    { "id": "call-18", "start": 119, "end": 120, "sectionId": "section-2", "text": "ハイ！" },
+    { "id": "call-19", "start": 120, "end": 121, "sectionId": "section-2", "text": "好きー！" },
+    { "id": "call-20", "start": 122, "end": 123, "sectionId": "section-2", "text": "好きー！" },
+    { "id": "call-21", "start": 125, "end": 126, "sectionId": "section-2", "text": "ハイ！" },
+    { "id": "call-22", "start": 127, "end": 128, "sectionId": "section-2", "text": "ハイ！" },
+    { "id": "call-23", "start": 130, "end": 131, "sectionId": "section-2", "text": "ハイ！" },
+    { "id": "call-24", "start": 135, "end": 136, "sectionId": "section-2", "text": "愛！" },
+    { "id": "call-25", "start": 138, "end": 139, "sectionId": "section-3", "text": "ハイ！" },
+    { "id": "call-26", "start": 141, "end": 142, "sectionId": "section-3", "text": "ハイ！" },
+    { "id": "call-27", "start": 146, "end": 147, "sectionId": "section-3", "text": "ハイ！" },
+    { "id": "call-28", "start": 148, "end": 149, "sectionId": "section-3", "text": "こよがすきー！" },
+    { "id": "call-29", "start": 150, "end": 152, "sectionId": "section-3", "text": "ゼロゲッサー！" },
+    { "id": "call-30", "start": 153, "end": 155, "sectionId": "section-3", "text": "愛せないー！" },
+    { "id": "call-31", "start": 157, "end": 158, "sectionId": "section-3", "text": "KoZMy！" },
+    { "id": "call-32", "start": 160, "end": 161, "sectionId": "section-3", "text": "ハイ！" },
+    { "id": "call-33", "start": 162, "end": 163, "sectionId": "section-3", "text": "ハイ！" },
+    { "id": "call-34", "start": 167, "end": 168, "sectionId": "section-3", "text": "愛！" }
+  ]
+}

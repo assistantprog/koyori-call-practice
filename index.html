@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff9f7">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="博衣こよりさんの『推したら引けない恋でした』のコールを動画に合わせて練習できます。">
+  <title>推したら引けない恋でした｜コール練習</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <dialog id="policy-consent" class="consent-dialog" aria-labelledby="consent-title">
+    <div class="consent-icon" aria-hidden="true">♡</div>
+    <p class="eyebrow">はじめてのご利用</p>
+    <h1 id="consent-title">ご利用前にご確認ください</h1>
+    <p>このサイトはYouTube IFrame Player APIを使って動画を表示します。動画を読み込むとYouTubeに情報が送信されます。練習状況はこのブラウザー内に保存され、サイト運営者には送信されません。</p>
+    <p class="consent-links"><a href="privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a><a href="terms.html" target="_blank" rel="noopener">利用規約</a><a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube利用規約</a></p>
+    <label class="consent-check"><input id="consent-checkbox" type="checkbox"><span>プライバシーポリシーを確認し、利用規約に同意します。</span></label>
+    <button id="consent-accept" class="primary-button consent-submit" type="button" disabled>同意して利用する <span aria-hidden="true">→</span></button>
+    <p class="consent-footnote">同意しない場合は、このページを閉じてください。</p>
+  </dialog>
+
+  <div id="site-content" hidden>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="こよコール ホーム"><img class="brand-icon" src="data/mohumohu.png" alt=""><span>こよコール</span></a>
+    <a class="header-link" href="#practice">練習をはじめる <span aria-hidden="true">↓</span></a>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="song-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> CALL PRACTICE</p>
+        <h1 id="song-title">推したら引けない<br>恋でした</h1>
+        <p class="artist">博衣こより <span>オリジナル楽曲</span></p>
+        <p class="hero-description">動画を見ながら、タイミングに合わせてコールを練習しよう。</p>
+        <a class="primary-button" href="#practice">練習をはじめる <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-art"><img src="data/Thumbnails.webp" alt="『推したら引けない恋でした』のサムネイル"></div>
+    </section>
+
+    <section class="progress-section" aria-labelledby="progress-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">YOUR PROGRESS</p><h2 id="progress-title">練習の記録</h2></div>
+        <div class="progress-tools"><p id="progress-summary" class="progress-summary">0 / 3 区間を習得</p><button id="reset-progress" class="text-button" type="button">記録をリセット</button></div>
+      </div>
+      <div id="progress-list" class="progress-list" aria-live="polite"></div>
+    </section>
+
+    <section id="practice" class="practice-section" aria-labelledby="practice-title">
+      <div class="section-heading practice-heading">
+        <div><p class="eyebrow">LET'S PRACTICE</p><h2 id="practice-title">コール練習</h2></div>
+        <div class="mode-control" role="group" aria-label="練習モード">
+          <button type="button" class="mode-button is-active" data-mode="review" aria-pressed="true">確認</button>
+          <button type="button" class="mode-button" data-mode="memory" aria-pressed="false">暗記</button>
+          <button type="button" class="mode-button" data-mode="practice" aria-pressed="false">実践</button>
+        </div>
+      </div>
+      <p id="mode-hint" class="mode-hint">コールを見ながら、タイミングを確認しましょう。</p>
+
+      <div class="practice-grid">
+        <div class="player-column">
+          <div class="video-frame"><div id="youtube-player" aria-label="YouTube動画プレーヤー"></div><div id="player-fallback" class="player-fallback">動画を読み込んでいます…</div></div>
+          <div class="player-meta"><span class="now-playing"><span class="live-dot"></span> NOW PLAYING</span><span id="player-time">00:00</span></div>
+          <div class="current-call" aria-live="polite">
+            <span class="current-label">いまのコール</span>
+            <strong id="current-call-text">動画を再生すると表示されます</strong>
+            <span id="current-section" class="current-section">—</span>
+          </div>
+          <div class="section-progress-controls">
+            <label for="section-status">この区間の習得状況</label>
+            <select id="section-status" disabled><option value="untouched">未着手</option><option value="practicing">練習中</option><option value="mastered">習得済み</option></select>
+          </div>
+          <p id="player-message" class="player-message" role="status">公式YouTube動画を読み込んでいます。</p>
+        </div>
+
+        <aside class="calls-panel" aria-labelledby="calls-title">
+          <div class="calls-panel-heading"><div><p class="eyebrow">TIMELINE</p><h3 id="calls-title">コール一覧</h3></div><span id="call-count" class="call-count">—</span></div>
+          <div id="section-tabs" class="section-tabs" role="group" aria-label="区間で絞り込む"></div>
+          <ol id="call-list" class="call-list"><li class="empty-state">コール情報を読み込んでいます…</li></ol>
+        </aside>
+      </div>
+      <details class="lyrics-panel">
+        <summary><span><span class="eyebrow">LYRICS</span><strong>歌詞全文を表示</strong></span><span class="lyrics-toggle" aria-hidden="true">＋</span></summary>
+        <pre id="song-lyrics" class="lyrics-content">歌詞を読み込んでいます…</pre>
+      </details>
+    </section>
+  </main>
+  <footer><img class="brand-icon small" src="data/mohumohu.png" alt=""><span>ファンメイドのコール練習ページ</span><nav class="footer-links" aria-label="サイト情報"><a href="privacy.html">プライバシー</a><a href="terms.html">利用規約</a><a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer">YouTube利用規約 ↗</a><a href="https://www.youtube.com/watch?v=Cl3LkvJkQzQ" target="_blank" rel="noopener noreferrer">公式動画 ↗</a></nav></footer>
+  </div>
+</body>
+</html>
