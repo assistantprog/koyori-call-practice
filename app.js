@@ -136,6 +136,7 @@ function updatePlayback(time) {
   }
   if (call?.id !== state.activeCallId) {
     state.activeCallId = call?.id || null;
+    $("#current-call").classList.toggle("has-active-call", Boolean(call));
     const callText = $("#current-call-text");
     callText.textContent = call ? call.text : "コールのない区間です";
     callText.classList.toggle("is-masked", state.mode !== "review" && Boolean(call));
