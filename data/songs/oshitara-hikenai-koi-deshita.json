@@ -3,7 +3,9 @@
     "id": "oshitara-hikenai-koi-deshita",
     "title": "推したら引けない恋でした",
     "artist": "博衣こより",
-    "youtubeVideoId": "Cl3LkvJkQzQ"
+    "youtubeVideoId": "Cl3LkvJkQzQ",
+    "lyricsFile": "data/lyrics.txt",
+    "thumbnail": "data/Thumbnails.webp"
   },
   "sections": [
     { "id": "section-1", "label": "区間1", "start": 0, "end": 91 },

@@ -11,10 +11,11 @@
 
 ## ファイル構成
 
-- `index.html` — 練習サイト
+- `index.html` — 曲選択画面と共通練習画面
 - `style.css` / `app.js` — 表示と動作
-- `data/song.json` — 曲・区間・コールの情報
-- `data/lyrics.txt` — 歌詞表示用テキスト
+- `data/songs.json` — 曲一覧と手動評価
+- `data/songs/<曲ID>.json` — 曲ごとの動画・区間・コール情報
+- `data/lyrics.txt` — 現在の曲の歌詞。各曲データの`lyricsFile`で参照
 - `data/Thumbnails.webp`, `data/mohumohu.png` — 画面画像
 - `privacy.html`, `terms.html` — プライバシーポリシーと利用規約
 
@@ -37,3 +38,9 @@ GitHub Pagesの公開元を `main` ブランチのルートに設定すると、
 YouTube動画は、利用規約とプライバシーポリシーへの同意後に読み込みます。習得状況と同意状態は利用中のブラウザーの`localStorage`に保存されます。習得状況は画面の「記録をリセット」から削除できます。詳細は[プライバシーポリシー](privacy.html)をご覧ください。
 
 楽曲、歌詞、動画および画像の権利は、それぞれの権利者に帰属します。このリポジトリのコードや素材に、包括的な再利用許諾を付与するものではありません。
+
+## 楽曲の追加・評価変更
+
+`data/songs.json`に曲ID、曲名、コール量、ソロライブ披露予想、曲データのパスを登録します。コール量は`low`（少ない）・`medium`（普通）・`high`（多い）、披露予想は`likely`（来そう）・`possible`（来るかも）・`unlikely`（来ないかも）から管理者が手動で設定します。披露予想はサイト管理者個人の主観で、自動判定しません。各曲のJSONには曲ID、YouTube動画ID、区間、タイムスタンプ付きコールを記載します。歌詞がある場合は`lyricsFile`を指定します。
+
+練習状況は既存のlocalStorageキーを維持し、曲IDごとに区間状態を保存します。旧形式で保存された区間記録は、初回起動時に既存曲`oshitara-hikenai-koi-deshita`へ引き継ぎます。記録のリセットは選択中の曲だけが対象です。

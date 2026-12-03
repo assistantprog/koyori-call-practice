@@ -4,8 +4,10 @@ const MODE_HINTS = {
   memory: "現在のコールだけを隠しています。一覧を見ながら思い出しましょう。",
   practice: "コールをすべて隠して、本番のつもりで練習しましょう。"
 };
-
-const state = { data: null, player: null, mode: "review", selectedSection: "all", currentSectionId: null, activeCallId: null, ticker: null, progress: {} };
+const CALL_AMOUNT_LABELS = { low: "少ない", medium: "普通", high: "多い" };
+const PREDICTION_LABELS = { likely: "来そう", possible: "来るかも", unlikely: "来ないかも" };
+const LEGACY_SONG_ID = "oshitara-hikenai-koi-deshita";
+const state = { songs: [], data: null, song: null, player: null, playerReady: false, playerRequested: false, mode: "review", selectedSection: "all", currentSectionId: null, activeCallId: null, ticker: null, progressBySong: {}, loadToken: 0 };
 const $ = (selector) => document.querySelector(selector);
 
 function formatTime(seconds) {
@@ -13,18 +15,43 @@ function formatTime(seconds) {
   return `${String(Math.floor(value / 60)).padStart(2, "0")}:${String(value % 60).padStart(2, "0")}`;
 }
 
-function readProgress() {
+function readSavedProgress() {
   try {
     const saved = JSON.parse(localStorage.getItem(STATUS_KEY) || "{}");
-    return saved && typeof saved === "object" ? saved : {};
+    return saved && typeof saved === "object" && !Array.isArray(saved) ? saved : {};
   } catch {
     return {};
   }
 }
 
-function persistProgress() {
+function isProgressMap(value) {
+  return value && typeof value === "object" && !Array.isArray(value) && Object.values(value).every((status) => typeof status === "string");
+}
+
+function migrateProgress() {
+  const saved = readSavedProgress();
+  const values = Object.values(saved);
+  const alreadyGrouped = values.some((value) => value && typeof value === "object" && !Array.isArray(value));
+  if (alreadyGrouped || !isProgressMap(saved)) {
+    state.progressBySong = saved;
+    return;
+  }
+  state.progressBySong = Object.keys(saved).length ? { [LEGACY_SONG_ID]: saved } : {};
   try {
-    localStorage.setItem(STATUS_KEY, JSON.stringify(state.progress));
+    localStorage.setItem(STATUS_KEY, JSON.stringify(state.progressBySong));
+  } catch {
+    // Keep the migrated state in memory if browser storage is unavailable.
+  }
+}
+
+function getProgress() {
+  return state.progressBySong[state.song.id] || {};
+}
+
+function persistProgress() {
+  state.progressBySong[state.song.id] = getProgress();
+  try {
+    localStorage.setItem(STATUS_KEY, JSON.stringify(state.progressBySong));
     renderProgress();
     $("#player-message").textContent = "習得状況をこのブラウザーに保存しました。";
   } catch {
@@ -32,12 +59,43 @@ function persistProgress() {
   }
 }
 
+function renderSongList() {
+  const list = $("#song-list");
+  list.replaceChildren();
+  for (const song of state.songs) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "song-card";
+    button.addEventListener("click", () => selectSong(song.id));
+    const title = document.createElement("strong");
+    title.className = "song-card-title";
+    title.textContent = song.title;
+    const callAmount = document.createElement("span");
+    callAmount.className = "song-card-rating";
+    callAmount.append(document.createElement("span"));
+    callAmount.firstChild.textContent = "コール量";
+    const callValue = document.createElement("strong");
+    callValue.textContent = CALL_AMOUNT_LABELS[song.callAmount] || "未設定";
+    callAmount.append(callValue);
+    const prediction = document.createElement("span");
+    prediction.className = "song-card-rating";
+    const predictionLabel = document.createElement("span");
+    predictionLabel.textContent = "ソロライブ披露予想";
+    const predictionValue = document.createElement("strong");
+    predictionValue.textContent = PREDICTION_LABELS[song.soloLivePrediction] || "未設定";
+    prediction.append(predictionLabel, predictionValue);
+    button.append(title, callAmount, prediction);
+    list.append(button);
+  }
+}
+
 function renderProgress() {
   const container = $("#progress-list");
   container.replaceChildren();
   let mastered = 0;
+  const progress = getProgress();
   for (const section of state.data.sections) {
-    const status = state.progress[section.id] || "untouched";
+    const status = progress[section.id] || "untouched";
     if (status === "mastered") mastered += 1;
     const card = document.createElement("div");
     card.className = `progress-card status-${status}`;
@@ -131,7 +189,7 @@ function updatePlayback(time) {
     $("#current-section").textContent = section?.label || "区間外";
     const statusSelect = $("#section-status");
     statusSelect.disabled = !section;
-    statusSelect.value = section ? (state.progress[section.id] || "untouched") : "untouched";
+    statusSelect.value = section ? (getProgress()[section.id] || "untouched") : "untouched";
   }
   if (call?.id !== state.activeCallId) {
     state.activeCallId = call?.id || null;
@@ -153,13 +211,25 @@ function seekToCall(call) {
   updatePlayback(call.start);
 }
 
+function showPlayerError(message, event) {
+  $("#player-fallback").hidden = false;
+  $("#player-fallback").textContent = message;
+  if (event) $("#player-message").textContent = `YouTubeプレーヤーエラー (${event.data})`;
+}
+
 function initPlayer() {
-  const onYouTubeIframeAPIReady = () => {
+  if (state.playerRequested) {
+    if (state.playerReady) state.player.loadVideoById(state.data.song.youtubeVideoId);
+    return;
+  }
+  state.playerRequested = true;
+  window.onYouTubeIframeAPIReady = () => {
     state.player = new YT.Player("youtube-player", {
       videoId: state.data.song.youtubeVideoId,
       playerVars: { playsinline: 1, rel: 0, origin: window.location.origin },
       events: {
         onReady: () => {
+          state.playerReady = true;
           $("#player-fallback").hidden = true;
           $("#player-message").textContent = "再生・一時停止は動画内のコントロールから操作できます。";
           updatePlayback(0);
@@ -172,29 +242,28 @@ function initPlayer() {
           if (event.data === YT.PlayerState.PAUSED) $("#player-message").textContent = "一時停止中。";
           if (event.data === YT.PlayerState.ENDED) updatePlayback(0);
         },
-        onError: (event) => {
-          $("#player-fallback").hidden = false;
-          $("#player-fallback").textContent = "動画を埋め込めません。YouTubeで公式動画をご覧ください。";
-          $("#player-message").textContent = `YouTubeプレーヤーエラー (${event.data})`;
-        }
+        onError: (event) => showPlayerError("動画を埋め込めません。YouTubeで公式動画をご覧ください。", event)
       }
     });
   };
-  window.onYouTubeIframeAPIReady = onYouTubeIframeAPIReady;
   const script = document.createElement("script");
   script.src = "https://www.youtube.com/iframe_api";
-  script.onerror = () => {
-    $("#player-fallback").hidden = false;
-    $("#player-fallback").textContent = "YouTube APIを読み込めません。通信を確認してください。";
-    $("#player-message").textContent = "動画の読み込みに失敗しました。コール一覧は利用できます。";
-  };
+  script.onerror = () => showPlayerError("YouTube APIを読み込めません。通信を確認してください。");
   document.head.append(script);
 }
 
 async function loadLyrics() {
   const lyrics = $("#song-lyrics");
+  const lyricsFile = state.data.song.lyricsFile;
+  if (!lyricsFile) {
+    lyrics.textContent = "この楽曲の歌詞は登録されていません。";
+    $(".lyrics-panel").hidden = true;
+    return;
+  }
+  $(".lyrics-panel").hidden = false;
+  lyrics.textContent = "歌詞を読み込んでいます…";
   try {
-    const response = await fetch("data/lyrics.txt");
+    const response = await fetch(lyricsFile);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     lyrics.textContent = await response.text();
   } catch {
@@ -202,39 +271,111 @@ async function loadLyrics() {
   }
 }
 
-async function start() {
-  state.progress = readProgress();
-  loadLyrics();
+function showSongPicker() {
+  if (state.playerReady) state.player.pauseVideo();
+  $("#song-picker").hidden = false;
+  $("#practice-view").hidden = true;
+  $("#header-link").textContent = "曲を選ぶ ↓";
+  $("#header-link").href = "#songs";
+  document.title = "こよコール｜曲を選ぶ";
+  history.replaceState(null, "", `${location.pathname}${location.search}#songs`);
+  window.scrollTo(0, 0);
+}
+
+async function selectSong(songId, updateUrl = true) {
+  const song = state.songs.find((entry) => entry.id === songId);
+  if (!song) return showSongPicker();
+  const loadToken = ++state.loadToken;
+  state.song = song;
+  state.data = null;
+  state.selectedSection = "all";
+  state.currentSectionId = null;
+  state.activeCallId = null;
+  if (updateUrl) history.pushState(null, "", `#song/${encodeURIComponent(song.id)}`);
+  $("#song-picker").hidden = true;
+  $("#practice-view").hidden = false;
+  $("#header-link").textContent = "曲選択に戻る ↑";
+  $("#header-link").href = "#songs";
+  $("#song-title").textContent = song.title;
+  document.title = `${song.title}｜コール練習`;
+  $(".artist").replaceChildren();
+  const artist = document.createElement("span");
+  artist.textContent = song.artist || "博衣こより";
+  $(".artist").append(artist);
+  $("#official-video-link").href = `https://www.youtube.com/watch?v=${encodeURIComponent(song.youtubeVideoId || "")}`;
+  $(".hero-art").hidden = true;
+  $("#player-fallback").hidden = false;
+  $("#player-fallback").textContent = "動画を読み込んでいます…";
+  $("#player-message").textContent = "楽曲データを読み込んでいます…";
   try {
-    const response = await fetch("data/song.json");
+    const response = await fetch(song.dataFile);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    state.data = await response.json();
+    const data = await response.json();
+    if (loadToken !== state.loadToken) return;
+    state.data = data;
+    if (data.song.thumbnail) {
+      $(".hero-art img").src = data.song.thumbnail;
+      $(".hero-art img").alt = `${data.song.title}のサムネイル`;
+      $(".hero-art").hidden = false;
+    }
     renderProgress();
     renderSectionControls();
     renderCalls();
+    $("#section-status").value = "untouched";
+    loadLyrics();
+    initPlayer();
+    if (state.playerReady) {
+      $("#player-fallback").hidden = true;
+      updatePlayback(0);
+    }
+    window.scrollTo(0, 0);
+  } catch (error) {
+    if (loadToken !== state.loadToken) return;
+    $("#call-list").innerHTML = '<li class="empty-state">コール情報を読み込めませんでした。</li>';
+    $("#player-message").textContent = "楽曲データを読み込めませんでした。ネットワークと曲データの設定をご確認ください。";
+    console.error("Failed to load song data", error);
+  }
+}
+
+async function start() {
+  migrateProgress();
+  try {
+    const response = await fetch("data/songs.json");
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    state.songs = await response.json();
+    renderSongList();
     $("#section-status").addEventListener("change", (event) => {
-      if (!state.currentSectionId) return;
-      state.progress[state.currentSectionId] = event.target.value;
+      if (!state.currentSectionId || !state.song) return;
+      const progress = { ...getProgress(), [state.currentSectionId]: event.target.value };
+      state.progressBySong[state.song.id] = progress;
       persistProgress();
     });
     document.querySelectorAll(".mode-button").forEach((button) => button.addEventListener("click", () => setMode(button.dataset.mode)));
     $("#reset-progress").addEventListener("click", () => {
-      if (!window.confirm("このブラウザーに保存した全区間の習得状況を削除しますか？")) return;
-      state.progress = {};
-      try {
-        localStorage.removeItem(STATUS_KEY);
-      } catch {
-        // The in-memory progress is still reset for this page view.
-      }
+      if (!window.confirm("この楽曲の全区間の習得状況を削除しますか？")) return;
+      delete state.progressBySong[state.song.id];
+      try { localStorage.setItem(STATUS_KEY, JSON.stringify(state.progressBySong)); } catch { /* Keep the current view reset. */ }
       renderProgress();
       if (state.currentSectionId) $("#section-status").value = "untouched";
-      $("#player-message").textContent = "このブラウザーの習得状況をリセットしました。";
+      $("#player-message").textContent = "この楽曲の習得状況をリセットしました。";
     });
-    initPlayer();
+    $("#back-to-songs").addEventListener("click", showSongPicker);
+    $("#header-link").addEventListener("click", (event) => {
+      if (!state.song || $("#practice-view").hidden) return;
+      event.preventDefault();
+      showSongPicker();
+    });
+    window.addEventListener("popstate", () => {
+      const match = location.hash.match(/^#song\/(.+)$/);
+      if (match) selectSong(decodeURIComponent(match[1]), false);
+      else showSongPicker();
+    });
+    const initialMatch = location.hash.match(/^#song\/(.+)$/);
+    if (initialMatch) await selectSong(decodeURIComponent(initialMatch[1]), false);
+    else showSongPicker();
   } catch (error) {
-    $("#call-list").innerHTML = '<li class="empty-state">コール情報を読み込めませんでした。</li>';
-    $("#player-message").textContent = "ページをHTTPサーバー経由で開き、data/song.jsonが読み込めることをご確認ください。";
-    console.error("Failed to load song data", error);
+    $("#song-list").textContent = "楽曲一覧を読み込めませんでした。ページをHTTPサーバー経由で開き、data/songs.jsonをご確認ください。";
+    console.error("Failed to load song catalog", error);
   }
 }
 

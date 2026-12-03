@@ -1,0 +1,20 @@
+[
+  {
+    "id": "oshitara-hikenai-koi-deshita",
+    "title": "推したら引けない恋でした",
+    "artist": "博衣こより",
+    "callAmount": "high",
+    "soloLivePrediction": "likely",
+    "youtubeVideoId": "Cl3LkvJkQzQ",
+    "dataFile": "data/songs/oshitara-hikenai-koi-deshita.json"
+  },
+  {
+    "id": "tear-gazer",
+    "title": "Tear-Gazer",
+    "artist": "博衣こより",
+    "callAmount": "medium",
+    "soloLivePrediction": "likely",
+    "youtubeVideoId": "_QIQk3StRmc",
+    "dataFile": "data/songs/tear-gazer.json"
+  }
+]

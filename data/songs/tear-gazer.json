@@ -1,0 +1,40 @@
+{
+  "song": {
+    "id": "tear-gazer",
+    "title": "Tear-Gazer",
+    "artist": "博衣こより",
+    "youtubeVideoId": "_QIQk3StRmc",
+    "thumbnail": "data/Tear-Gazer_Thumbnails.webp",
+    "lyricsFile": "data/lyrics/tear-gazer.txt"
+  },
+  "sections": [
+    { "id": "section-1", "label": "区間1", "start": 0, "end": 100.36 },
+    { "id": "section-2", "label": "区間2", "start": 100.37, "end": 178.20 },
+    { "id": "section-3", "label": "区間3", "start": 178.21, "end": 999999 }
+  ],
+  "calls": [
+    { "id": "call-01", "start": 50.00, "end": 51.88, "sectionId": "section-1", "text": "わかるよ" },
+    { "id": "call-02", "start": 63.44, "end": 64.00, "sectionId": "section-1", "text": "ハイ！" },
+    { "id": "call-03", "start": 64.64, "end": 65.20, "sectionId": "section-1", "text": "ハイ！" },
+    { "id": "call-04", "start": 68.32, "end": 68.88, "sectionId": "section-1", "text": "ハイ！" },
+    { "id": "call-05", "start": 69.60, "end": 70.16, "sectionId": "section-1", "text": "ハイ！" },
+    { "id": "call-06", "start": 72.30, "end": 73.36, "sectionId": "section-1", "text": "No Way!!" },
+    { "id": "call-07", "start": 80.00, "end": 80.56, "sectionId": "section-1", "text": "ハイ！" },
+    { "id": "call-08", "start": 80.58, "end": 81.14, "sectionId": "section-1", "text": "ハイ！" },
+    { "id": "call-09", "start": 128.44, "end": 130.50, "sectionId": "section-2", "text": "さあ行こう" },
+    { "id": "call-10", "start": 188.80, "end": 189.68, "sectionId": "section-3", "text": "そばに" },
+    { "id": "call-11", "start": 190.00, "end": 191.00, "sectionId": "section-3", "text": "いるよ" },
+    { "id": "call-12", "start": 218.04, "end": 219.40, "sectionId": "section-3", "text": "いまだー！" },
+    { "id": "call-13", "start": 220.16, "end": 220.72, "sectionId": "section-3", "text": "ハイ！" },
+    { "id": "call-14", "start": 221.48, "end": 222.04, "sectionId": "section-3", "text": "ハイ！" },
+    { "id": "call-15", "start": 225.08, "end": 225.64, "sectionId": "section-3", "text": "ハイ！" },
+    { "id": "call-16", "start": 226.32, "end": 226.90, "sectionId": "section-3", "text": "ハイ！" },
+    { "id": "call-17", "start": 229.12, "end": 230.00, "sectionId": "section-3", "text": "No Way!!" },
+    { "id": "call-18", "start": 236.64, "end": 237.20, "sectionId": "section-3", "text": "ハイ！" },
+    { "id": "call-19", "start": 237.22, "end": 237.78, "sectionId": "section-3", "text": "ハイ！" },
+    { "id": "call-20", "start": 249.72, "end": 251.14, "sectionId": "section-3", "text": "3,2,1,GO!!" },
+    { "id": "call-21", "start": 251.16, "end": 253.50, "sectionId": "section-3", "text": "Blow My Tears" },
+    { "id": "call-22", "start": 253.52, "end": 255.58, "sectionId": "section-3", "text": "Blow Your Tears" },
+    { "id": "call-23", "start": 256.00, "end": 258.88, "sectionId": "section-3", "text": "Blow Our Tears" }
+  ]
+}
