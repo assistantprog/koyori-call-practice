@@ -11,18 +11,7 @@
   <script src="app.js" defer></script>
 </head>
 <body>
-  <dialog id="policy-consent" class="consent-dialog" aria-labelledby="consent-title">
-    <div class="consent-icon" aria-hidden="true">♡</div>
-    <p class="eyebrow">はじめてのご利用</p>
-    <h1 id="consent-title">ご利用前にご確認ください</h1>
-    <p>このサイトはYouTube IFrame Player APIを使って動画を表示します。動画を読み込むとYouTubeに情報が送信されます。練習状況はこのブラウザー内に保存され、サイト運営者には送信されません。</p>
-    <p class="consent-links"><a href="privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a><a href="terms.html" target="_blank" rel="noopener">利用規約</a><a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube利用規約</a></p>
-    <label class="consent-check"><input id="consent-checkbox" type="checkbox"><span>プライバシーポリシーを確認し、利用規約に同意します。</span></label>
-    <button id="consent-accept" class="primary-button consent-submit" type="button" disabled>同意して利用する <span aria-hidden="true">→</span></button>
-    <p class="consent-footnote">同意しない場合は、このページを閉じてください。</p>
-  </dialog>
-
-  <div id="site-content" hidden>
+  <div id="site-content">
   <header class="site-header">
     <a class="brand" href="#top" aria-label="こよコール ホーム"><img class="brand-icon" src="data/mohumohu.png" alt=""><span>こよコール</span></a>
     <a class="header-link" href="#practice">練習をはじめる <span aria-hidden="true">↓</span></a>

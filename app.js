@@ -1,5 +1,4 @@
 const STATUS_KEY = "koyori-call-practice:progress:v1";
-const CONSENT_KEY = "koyori-call-practice:policy-accepted:v1";
 const MODE_HINTS = {
   review: "コールを見ながら、タイミングを確認しましょう。",
   memory: "現在のコールだけを隠しています。一覧を見ながら思い出しましょう。",
@@ -239,37 +238,4 @@ async function start() {
   }
 }
 
-function enterSite() {
-  $("#site-content").hidden = false;
-  start();
-}
-
-function requirePolicyConsent() {
-  const dialog = $("#policy-consent");
-  const checkbox = $("#consent-checkbox");
-  const accept = $("#consent-accept");
-  try {
-    if (localStorage.getItem(CONSENT_KEY) === "accepted") {
-      enterSite();
-      return;
-    }
-  } catch {
-    // Ask for consent on every visit when browser storage is unavailable.
-  }
-
-  dialog.showModal();
-  dialog.addEventListener("cancel", (event) => event.preventDefault());
-  checkbox.addEventListener("change", () => { accept.disabled = !checkbox.checked; });
-  accept.addEventListener("click", () => {
-    if (!checkbox.checked) return;
-    try {
-      localStorage.setItem(CONSENT_KEY, "accepted");
-    } catch {
-      // Consent applies to the current page view when browser storage is unavailable.
-    }
-    dialog.close();
-    enterSite();
-  });
-}
-
-requirePolicyConsent();
+start();
