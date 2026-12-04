@@ -12,9 +12,18 @@
     "id": "tear-gazer",
     "title": "Tear-Gazer",
     "artist": "博衣こより",
-    "callAmount": "medium",
+    "callAmount": "high",
     "soloLivePrediction": "likely",
     "youtubeVideoId": "_QIQk3StRmc",
     "dataFile": "data/songs/tear-gazer.json"
+  },
+  {
+    "id": "nan-game",
+    "title": "NaN GAME",
+    "artist": "博衣こより",
+    "callAmount": "medium",
+    "soloLivePrediction": "likely",
+    "youtubeVideoId": "W3Gl0bSvwTU",
+    "dataFile": "data/songs/nan-game.json"
   }
 ]

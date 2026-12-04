@@ -1,0 +1,29 @@
+{
+  "song": {
+    "id": "nan-game",
+    "title": "NaN GAME",
+    "artist": "博衣こより",
+    "youtubeVideoId": "W3Gl0bSvwTU",
+    "thumbnail": "data/NaNGAME_Thumbnails.webp",
+    "lyricsFile": "data/lyrics/nan-game.txt"
+  },
+  "sections": [
+    { "id": "section-1", "label": "区間1", "start": 0, "end": 103.96 },
+    { "id": "section-2", "label": "区間2", "start": 103.97, "end": 999999 }
+  ],
+  "calls": [
+    { "id": "call-01", "start": 19.08, "end": 21.00, "sectionId": "section-1", "text": "NaN! NaN! NaN! NaN!" },
+    { "id": "call-02", "start": 25.52, "end": 27.40, "sectionId": "section-1", "text": "VoW! WoW! VoW! WoW!" },
+    { "id": "call-03", "start": 55.08, "end": 56.12, "sectionId": "section-1", "text": "ないない！" },
+    { "id": "call-04", "start": 67.92, "end": 68.88, "sectionId": "section-1", "text": "ないない" },
+    { "id": "call-05", "start": 87.48, "end": 88.28, "sectionId": "section-1", "text": "え！" },
+    { "id": "call-06", "start": 89.24, "end": 90.04, "sectionId": "section-1", "text": "え！" },
+    { "id": "call-07", "start": 100.40, "end": 101.20, "sectionId": "section-1", "text": "え！" },
+    { "id": "call-08", "start": 108.68, "end": 110.64, "sectionId": "section-2", "text": "NaN! NaN! NaN! NaN!" },
+    { "id": "call-09", "start": 115.04, "end": 117.08, "sectionId": "section-2", "text": "VoW! WoW! VoW! WoW!" },
+    { "id": "call-10", "start": 144.68, "end": 145.72, "sectionId": "section-2", "text": "ないない！" },
+    { "id": "call-11", "start": 177.32, "end": 178.12, "sectionId": "section-2", "text": "え！" },
+    { "id": "call-12", "start": 178.80, "end": 179.60, "sectionId": "section-2", "text": "え！" },
+    { "id": "call-13", "start": 190.04, "end": 190.84, "sectionId": "section-2", "text": "え！" }
+  ]
+}
