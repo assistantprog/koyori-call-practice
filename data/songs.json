@@ -25,5 +25,41 @@
     "soloLivePrediction": "likely",
     "youtubeVideoId": "W3Gl0bSvwTU",
     "dataFile": "data/songs/nan-game.json"
+  },
+  {
+    "id": "otomeyo-motomeyo-qed",
+    "title": "乙女よ求めよQ.E.D.",
+    "artist": "博衣こより",
+    "callAmount": "high",
+    "soloLivePrediction": "likely",
+    "youtubeVideoId": "kvmDTbmal64",
+    "dataFile": "data/songs/otomeyo-motomeyo-qed.json"
+  },
+  {
+    "id": "wao",
+    "title": "WAO!!",
+    "artist": "博衣こより",
+    "callAmount": "low",
+    "soloLivePrediction": "likely",
+    "youtubeVideoId": "Mt5SB2igQUM",
+    "dataFile": "data/songs/wao.json"
+  },
+  {
+    "id": "pink-ni-nacchae",
+    "title": "ピンクになっちゃえ",
+    "artist": "博衣こより",
+    "callAmount": "low",
+    "soloLivePrediction": "likely",
+    "youtubeVideoId": "P-RBLHkNsC4",
+    "dataFile": "data/songs/pink-ni-nacchae.json"
+  },
+  {
+    "id": "rising-acid",
+    "title": "RISING 酸",
+    "artist": "博衣こより",
+    "callAmount": "low",
+    "soloLivePrediction": "likely",
+    "youtubeVideoId": "WOZTqdQ6bnE",
+    "dataFile": "data/songs/rising-acid.json"
   }
 ]

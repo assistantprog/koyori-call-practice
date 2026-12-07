@@ -7,6 +7,8 @@ const MODE_HINTS = {
 const CALL_AMOUNT_LABELS = { low: "少ない", medium: "普通", high: "多い" };
 const PREDICTION_LABELS = { likely: "来そう", possible: "来るかも", unlikely: "来ないかも" };
 const LEGACY_SONG_ID = "oshitara-hikenai-koi-deshita";
+const PI_PRACTICE_SONG_ID = "otomeyo-motomeyo-qed";
+const PI_DIGITS = "3.141592653589793238462643383279502884197".replace(".", "");
 const state = { songs: [], data: null, song: null, player: null, playerReady: false, playerRequested: false, mode: "review", selectedSection: "all", currentSectionId: null, activeCallId: null, ticker: null, progressBySong: {}, loadToken: 0 };
 const $ = (selector) => document.querySelector(selector);
 
@@ -166,6 +168,55 @@ function renderCalls() {
   }
 }
 
+function renderPiAnswer() {
+  const input = $("#pi-answer");
+  if (!input) return;
+  const answer = input.value;
+  const grid = $("#pi-answer-grid");
+  grid.replaceChildren();
+  let wrongPositions = [];
+  for (let index = 0; index < PI_DIGITS.length; index += 1) {
+    const digit = answer[index];
+    const cell = document.createElement("span");
+    const correct = digit === PI_DIGITS[index];
+    cell.className = digit ? `pi-digit ${correct ? "is-correct" : "is-wrong"}` : "pi-digit is-empty";
+    cell.textContent = digit || "·";
+    cell.title = `${index + 1}桁目：${digit ? (correct ? "正解" : "不正解") : "未入力"}`;
+    cell.setAttribute("aria-label", cell.title);
+    if (digit && !correct) wrongPositions.push(index + 1);
+    grid.append(cell);
+  }
+  const feedback = $("#pi-feedback");
+  feedback.classList.remove("has-error", "is-success");
+  if (!answer.length) {
+    feedback.textContent = "入力すると桁ごとに判定します。";
+  } else if (wrongPositions.length) {
+    feedback.textContent = `不正解の桁：${wrongPositions.join("、")}桁目`;
+    feedback.classList.add("has-error");
+  } else if (answer.length === PI_DIGITS.length) {
+    feedback.textContent = "全40桁正解です！";
+    feedback.classList.add("is-success");
+  } else {
+    feedback.textContent = `${answer.length}桁まで正解です。残り${PI_DIGITS.length - answer.length}桁は未入力です。`;
+    feedback.classList.add("is-success");
+  }
+}
+
+function setupPiPractice(songId) {
+  const panel = $("#pi-practice");
+  const isTarget = songId === PI_PRACTICE_SONG_ID;
+  panel.hidden = !isTarget;
+  if (!isTarget) return;
+  const reference = $("#pi-reference-value");
+  const toggle = $("#toggle-pi-reference");
+  reference.textContent = PI_DIGITS;
+  reference.classList.remove("is-concealed");
+  toggle.textContent = "数字を隠す";
+  toggle.setAttribute("aria-pressed", "false");
+  $("#pi-answer").value = "";
+  renderPiAnswer();
+}
+
 function setMode(mode) {
   state.mode = mode;
   document.body.dataset.mode = mode;
@@ -313,6 +364,7 @@ async function selectSong(songId, updateUrl = true) {
     const data = await response.json();
     if (loadToken !== state.loadToken) return;
     state.data = data;
+    setupPiPractice(song.id);
     if (data.song.thumbnail) {
       $(".hero-art img").src = data.song.thumbnail;
       $(".hero-art img").alt = `${data.song.title}のサムネイル`;
@@ -358,6 +410,22 @@ async function start() {
       renderProgress();
       if (state.currentSectionId) $("#section-status").value = "untouched";
       $("#player-message").textContent = "この楽曲の習得状況をリセットしました。";
+    });
+    $("#toggle-pi-reference").addEventListener("click", (event) => {
+      const concealed = $("#pi-reference-value").classList.toggle("is-concealed");
+      event.currentTarget.textContent = concealed ? "数字を表示" : "数字を隠す";
+      event.currentTarget.setAttribute("aria-pressed", String(concealed));
+    });
+    $("#pi-answer").addEventListener("input", (event) => {
+      const input = event.currentTarget;
+      const digits = input.value.replace(/\D/g, "").slice(0, PI_DIGITS.length);
+      if (input.value !== digits) input.value = digits;
+      renderPiAnswer();
+    });
+    $("#clear-pi-answer").addEventListener("click", () => {
+      $("#pi-answer").value = "";
+      renderPiAnswer();
+      $("#pi-answer").focus();
     });
     $("#back-to-songs").addEventListener("click", showSongPicker);
     $("#header-link").addEventListener("click", (event) => {

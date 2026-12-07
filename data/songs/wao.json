@@ -1,0 +1,22 @@
+{
+  "song": {
+    "id": "wao",
+    "title": "WAO!!",
+    "artist": "博衣こより",
+    "youtubeVideoId": "Mt5SB2igQUM",
+    "thumbnail": "data/WAO_Thumbnail.webp",
+    "lyricsFile": "data/lyrics/wao.txt"
+  },
+  "sections": [
+    { "id": "section-1", "label": "区間1", "start": 0, "end": 76.40 },
+    { "id": "section-2", "label": "区間2", "start": 76.41, "end": 999999 }
+  ],
+  "calls": [
+    { "id": "call-01", "start": 5.64, "end": 9.52, "sectionId": "section-1", "text": "わおーん！" },
+    { "id": "call-02", "start": 60.80, "end": 63.20, "sectionId": "section-1", "text": "わーおわーおだ叫んじゃえ" },
+    { "id": "call-03", "start": 65.84, "end": 68.40, "sectionId": "section-1", "text": "わーおわーおだ叫んじゃえ" },
+    { "id": "call-04", "start": 128.56, "end": 129.60, "sectionId": "section-2", "text": "おかえり" },
+    { "id": "call-05", "start": 132.52, "end": 134.92, "sectionId": "section-2", "text": "わーおわーおだ叫んじゃえ" },
+    { "id": "call-06", "start": 137.68, "end": 140.12, "sectionId": "section-2", "text": "わーおわーおだ叫んじゃえ" }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "song": {
+    "id": "pink-ni-nacchae",
+    "title": "ピンクになっちゃえ",
+    "artist": "博衣こより",
+    "youtubeVideoId": "P-RBLHkNsC4",
+    "thumbnail": "data/Pink_Thumbnail.webp",
+    "lyricsFile": "data/lyrics/pink-ni-nacchae.txt"
+  },
+  "sections": [
+    { "id": "section-1", "label": "区間1", "start": 0, "end": 55.84 },
+    { "id": "section-2", "label": "区間2", "start": 55.85, "end": 999999 }
+  ],
+  "calls": [
+    { "id": "call-01", "start": 45.32, "end": 50.80, "sectionId": "section-1", "text": "ピンク色の頭は世界を救う" },
+    { "id": "call-02", "start": 146.28, "end": 151.84, "sectionId": "section-2", "text": "ピンク色の頭は世界を救う" }
+  ]
+}

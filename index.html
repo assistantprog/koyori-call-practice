@@ -67,6 +67,11 @@
             <select id="section-status" disabled><option value="untouched">未着手</option><option value="practicing">練習中</option><option value="mastered">習得済み</option></select>
           </div>
           <p id="player-message" class="player-message" role="status">公式YouTube動画を読み込んでいます。</p>
+          <section id="pi-practice" class="pi-practice" aria-labelledby="pi-practice-title" hidden>
+            <div class="pi-practice-heading"><div><p class="eyebrow">PI CALL PRACTICE</p><h3 id="pi-practice-title">円周率40桁チャレンジ</h3></div><span class="pi-digit-count">数字のみ・40桁</span></div>
+            <div class="pi-reference"><div class="pi-reference-heading"><strong>参考表示</strong><button id="toggle-pi-reference" class="text-button" type="button" aria-pressed="false">数字を隠す</button></div><p id="pi-reference-value" class="pi-number"></p></div>
+            <div class="pi-test"><label for="pi-answer">覚えた数字を入力</label><input id="pi-answer" type="text" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" aria-describedby="pi-feedback pi-answer-grid" placeholder="3から始まる40桁"><div id="pi-answer-grid" class="pi-answer-grid" aria-label="入力した桁の判定"></div><div class="pi-test-footer"><p id="pi-feedback" class="pi-feedback" role="status" aria-live="polite">入力すると桁ごとに判定します。</p><button id="clear-pi-answer" class="text-button" type="button">入力を消去</button></div></div>
+          </section>
         </div>
 
         <aside class="calls-panel" aria-labelledby="calls-title">

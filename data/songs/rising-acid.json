@@ -1,0 +1,24 @@
+{
+  "song": {
+    "id": "rising-acid",
+    "title": "RISING 酸",
+    "artist": "博衣こより",
+    "youtubeVideoId": "WOZTqdQ6bnE",
+    "thumbnail": "data/Acid_Thumbnail.webp",
+    "lyricsFile": "data/lyrics/rising-acid.txt"
+  },
+  "sections": [
+    { "id": "section-1", "label": "区間1", "start": 0, "end": 98.48 },
+    { "id": "section-2", "label": "区間2", "start": 98.49, "end": 999999 }
+  ],
+  "calls": [
+    { "id": "call-01", "start": 61.08, "end": 63.84, "sectionId": "section-1", "text": "中和ちゅ中和　ちゅ中和中和" },
+    { "id": "call-02", "start": 67.54, "end": 70.24, "sectionId": "section-1", "text": "中和ちゅ中和　ちゅ中和中和" },
+    { "id": "call-03", "start": 83.76, "end": 85.48, "sectionId": "section-1", "text": "いち、に、酸！" },
+    { "id": "call-04", "start": 155.68, "end": 158.20, "sectionId": "section-2", "text": "中和ちゅ中和　ちゅ中和中和" },
+    { "id": "call-05", "start": 162.00, "end": 164.60, "sectionId": "section-2", "text": "シュワシュシュワ　シュシュワシュワ" },
+    { "id": "call-06", "start": 180.36, "end": 181.36, "sectionId": "section-2", "text": "酸！酸！" },
+    { "id": "call-07", "start": 183.52, "end": 184.52, "sectionId": "section-2", "text": "Sun!　Sun!" },
+    { "id": "call-08", "start": 194.16, "end": 195.88, "sectionId": "section-2", "text": "いち、に、酸！" }
+  ]
+}
