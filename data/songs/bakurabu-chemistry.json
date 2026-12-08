@@ -1,0 +1,30 @@
+{
+  "song": {
+    "id": "bakurabu-chemistry",
+    "title": "爆ラブ＋ケミストリー",
+    "artist": "博衣こより",
+    "youtubeVideoId": "65R4ZpEuzvM",
+    "thumbnail": "data/bakurabu_Thumbnail.webp",
+    "lyricsFile": "data/lyrics/bakurabu-chemistry.txt"
+  },
+  "sections": [
+    { "id": "section-1", "label": "区間1", "start": 0, "end": 74.12 },
+    { "id": "section-2", "label": "区間2", "start": 74.13, "end": 999999 }
+  ],
+  "calls": [
+    { "id": "call-01", "start": 22.40, "end": 25.40, "sectionId": "section-1", "text": "怪奇！泡立つ謎のポーション！" },
+    { "id": "call-02", "start": 27.64, "end": 30.52, "sectionId": "section-1", "text": "解析中！感情のモーション！" },
+    { "id": "call-03", "start": 43.00, "end": 44.52, "sectionId": "section-1", "text": "DOKAAANだ！" },
+    { "id": "call-04", "start": 53.40, "end": 56.10, "sectionId": "section-1", "text": "すいへいりーべーぼくのふね" },
+    { "id": "call-05", "start": 58.60, "end": 61.64, "sectionId": "section-1", "text": "ななまがりしっぷすくらーくか～？" },
+    { "id": "call-06", "start": 74.12, "end": 76.84, "sectionId": "section-1", "text": "怪奇！魅惑の甘いエーテル！" },
+    { "id": "call-07", "start": 79.28, "end": 82.16, "sectionId": "section-2", "text": "エッ！？緑のケムリ吐いてる！？" },
+    { "id": "call-08", "start": 92.28, "end": 93.30, "sectionId": "section-2", "text": "うわぁ～" },
+    { "id": "call-09", "start": 96.08, "end": 97.68, "sectionId": "section-2", "text": "テーレレッテッテー！" },
+    { "id": "call-10", "start": 118.12, "end": 119.40, "sectionId": "section-2", "text": "DOKAAANだ！" },
+    { "id": "call-11", "start": 128.36, "end": 131.04, "sectionId": "section-2", "text": "すいへいりーべーぼくのふね" },
+    { "id": "call-12", "start": 133.48, "end": 136.40, "sectionId": "section-2", "text": "ななまがりしっぷすくらーくか～？" },
+    { "id": "call-13", "start": 138.72, "end": 141.36, "sectionId": "section-2", "text": "すいへいりーべーぼくのふね" },
+    { "id": "call-14", "start": 143.72, "end": 146.64, "sectionId": "section-2", "text": "ななまがりしっぷすくらーくか～？" }
+  ]
+}

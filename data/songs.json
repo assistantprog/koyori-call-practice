@@ -61,5 +61,14 @@
     "soloLivePrediction": "likely",
     "youtubeVideoId": "WOZTqdQ6bnE",
     "dataFile": "data/songs/rising-acid.json"
+  },
+  {
+    "id": "bakurabu-chemistry",
+    "title": "爆ラブ＋ケミストリー",
+    "artist": "博衣こより",
+    "callAmount": "high",
+    "soloLivePrediction": "likely",
+    "youtubeVideoId": "65R4ZpEuzvM",
+    "dataFile": "data/songs/bakurabu-chemistry.json"
   }
 ]
