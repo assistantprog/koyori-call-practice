@@ -70,5 +70,14 @@
     "soloLivePrediction": "likely",
     "youtubeVideoId": "65R4ZpEuzvM",
     "dataFile": "data/songs/bakurabu-chemistry.json"
+  },
+  {
+    "id": "siawase-koyorium",
+    "title": "シアワセ√コヨリニウム",
+    "artist": "博衣こより",
+    "callAmount": "high",
+    "soloLivePrediction": "likely",
+    "youtubeVideoId": "MG8f167W8RM",
+    "dataFile": "data/songs/siawase-koyorium.json"
   }
 ]
