@@ -79,5 +79,14 @@
     "soloLivePrediction": "likely",
     "youtubeVideoId": "MG8f167W8RM",
     "dataFile": "data/songs/siawase-koyorium.json"
+  },
+  {
+    "id": "love-you-in-vivarium",
+    "title": "LOVE YOU IN VIVARIUM",
+    "artist": "博衣こより",
+    "callAmount": "high",
+    "soloLivePrediction": "likely",
+    "youtubeVideoId": "vTunVcfDvYw",
+    "dataFile": "data/songs/love-you-in-vivarium.json"
   }
 ]
