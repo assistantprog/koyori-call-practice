@@ -1,0 +1,215 @@
+{
+  "song": {
+    "id": "voice",
+    "title": "VOICE",
+    "artist": "博衣こより",
+    "youtubeVideoId": "Iapcvf2wt3E",
+    "thumbnail": "data/Chemical_Spark_Thumbnail.webp",
+    "lyricsFile": "data/lyrics/voice.txt"
+  },
+  "sections": [
+    {
+      "id": "section-1",
+      "label": "区間1",
+      "start": 0,
+      "end": 85.92
+    },
+    {
+      "id": "section-2",
+      "label": "区間2",
+      "start": 85.93,
+      "end": 999999
+    }
+  ],
+  "calls": [
+    {
+      "id": "call-01",
+      "start": 2.8,
+      "end": 5.16,
+      "sectionId": "section-1",
+      "text": "Wow oh oh Wow oh oh"
+    },
+    {
+      "id": "call-02",
+      "start": 5.28,
+      "end": 7.76,
+      "sectionId": "section-1",
+      "text": "Wow oh oh Yeah yeah!!"
+    },
+    {
+      "id": "call-03",
+      "start": 7.84,
+      "end": 10.32,
+      "sectionId": "section-1",
+      "text": "Wow oh oh Wow oh oh"
+    },
+    {
+      "id": "call-04",
+      "start": 10.4,
+      "end": 13.16,
+      "sectionId": "section-1",
+      "text": "Wow oh oh Yeah yeah!!"
+    },
+    {
+      "id": "call-05",
+      "start": 43.8,
+      "end": 44.32,
+      "sectionId": "section-1",
+      "text": "(手拍子)"
+    },
+    {
+      "id": "call-06",
+      "start": 46.32,
+      "end": 46.84,
+      "sectionId": "section-1",
+      "text": "(手拍子)"
+    },
+    {
+      "id": "call-07",
+      "start": 51.84,
+      "end": 53.88,
+      "sectionId": "section-1",
+      "text": "いえーーーーい！"
+    },
+    {
+      "id": "call-08",
+      "start": 59.52,
+      "end": 62.12,
+      "sectionId": "section-1",
+      "text": "Yeah!!Yeah!!Yeah!!Yeah!!"
+    },
+    {
+      "id": "call-09",
+      "start": 69.76,
+      "end": 72.2,
+      "sectionId": "section-1",
+      "text": "Yeah!!Yeah!!Yeah!!Yeah!!"
+    },
+    {
+      "id": "call-10",
+      "start": 75.84,
+      "end": 78.2,
+      "sectionId": "section-1",
+      "text": "Wow oh oh Wow oh oh"
+    },
+    {
+      "id": "call-11",
+      "start": 78.48,
+      "end": 80.96,
+      "sectionId": "section-1",
+      "text": "Wow oh oh Yeah yeah!!"
+    },
+    {
+      "id": "call-12",
+      "start": 81.0,
+      "end": 83.48,
+      "sectionId": "section-1",
+      "text": "Wow oh oh Wow oh oh"
+    },
+    {
+      "id": "call-13",
+      "start": 83.52,
+      "end": 86.16,
+      "sectionId": "section-1",
+      "text": "Wow oh oh Yeah yeah!!"
+    },
+    {
+      "id": "call-14",
+      "start": 106.68,
+      "end": 107.16,
+      "sectionId": "section-2",
+      "text": "(手拍子)"
+    },
+    {
+      "id": "call-15",
+      "start": 109.16,
+      "end": 109.66,
+      "sectionId": "section-2",
+      "text": "(手拍子)"
+    },
+    {
+      "id": "call-16",
+      "start": 114.76,
+      "end": 116.68,
+      "sectionId": "section-2",
+      "text": "いえーーーーい！"
+    },
+    {
+      "id": "call-17",
+      "start": 122.44,
+      "end": 124.84,
+      "sectionId": "section-2",
+      "text": "Yeah!!Yeah!!Yeah!!Yeah!!"
+    },
+    {
+      "id": "call-18",
+      "start": 132.68,
+      "end": 135.12,
+      "sectionId": "section-2",
+      "text": "Yeah!!Yeah!!Yeah!!Yeah!!"
+    },
+    {
+      "id": "call-19",
+      "start": 189.88,
+      "end": 192.6,
+      "sectionId": "section-2",
+      "text": "Yeah!!Yeah!!Yeah!!Yeah!!"
+    },
+    {
+      "id": "call-20",
+      "start": 200.32,
+      "end": 201.2,
+      "sectionId": "section-2",
+      "text": "Yeah!!Yeah!!"
+    },
+    {
+      "id": "call-21",
+      "start": 201.22,
+      "end": 202.92,
+      "sectionId": "section-2",
+      "text": "さあ！Yeah!!Yeah!!"
+    },
+    {
+      "id": "call-22",
+      "start": 206.4,
+      "end": 208.88,
+      "sectionId": "section-2",
+      "text": "Wow oh oh Wow oh oh"
+    },
+    {
+      "id": "call-23",
+      "start": 208.96,
+      "end": 211.4,
+      "sectionId": "section-2",
+      "text": "Wow oh oh Yeah yeah!!"
+    },
+    {
+      "id": "call-24",
+      "start": 211.52,
+      "end": 213.96,
+      "sectionId": "section-2",
+      "text": "Wow oh oh Wow oh oh"
+    },
+    {
+      "id": "call-25",
+      "start": 213.98,
+      "end": 216.56,
+      "sectionId": "section-2",
+      "text": "Wow oh oh Yeah yeah!!"
+    },
+    {
+      "id": "call-26",
+      "start": 216.58,
+      "end": 219.04,
+      "sectionId": "section-2",
+      "text": "Wow oh oh Wow oh oh"
+    },
+    {
+      "id": "call-27",
+      "start": 219.12,
+      "end": 222.08,
+      "sectionId": "section-2",
+      "text": "Wow oh oh Yeah yeah!!"
+    }
+  ]
+}

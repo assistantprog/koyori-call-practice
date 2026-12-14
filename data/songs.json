@@ -88,5 +88,23 @@
     "soloLivePrediction": "likely",
     "youtubeVideoId": "vTunVcfDvYw",
     "dataFile": "data/songs/love-you-in-vivarium.json"
+  },
+  {
+    "id": "zettai-sengen-mayofest",
+    "title": "絶対宣言☆マヨフェスト",
+    "artist": "博衣こより",
+    "callAmount": "high",
+    "soloLivePrediction": "likely",
+    "youtubeVideoId": "SFqsxwgNQ_E",
+    "dataFile": "data/songs/zettai-sengen-mayofest.json"
+  },
+  {
+    "id": "voice",
+    "title": "VOICE",
+    "artist": "博衣こより",
+    "callAmount": "high",
+    "soloLivePrediction": "likely",
+    "youtubeVideoId": "Iapcvf2wt3E",
+    "dataFile": "data/songs/voice.json"
   }
 ]

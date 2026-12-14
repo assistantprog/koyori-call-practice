@@ -1,0 +1,285 @@
+{
+  "song": {
+    "id": "zettai-sengen-mayofest",
+    "title": "絶対宣言☆マヨフェスト",
+    "artist": "博衣こより",
+    "youtubeVideoId": "SFqsxwgNQ_E",
+    "thumbnail": "data/Chemical_Spark_Thumbnail.webp",
+    "lyricsFile": "data/lyrics/zettai-sengen-mayofest.txt"
+  },
+  "sections": [
+    {
+      "id": "section-1",
+      "label": "区間1",
+      "start": 0,
+      "end": 91.48
+    },
+    {
+      "id": "section-2",
+      "label": "区間2",
+      "start": 91.49,
+      "end": 999999
+    }
+  ],
+  "calls": [
+    {
+      "id": "call-01",
+      "start": 3.52,
+      "end": 4.8,
+      "sectionId": "section-1",
+      "text": "こんちわー＾＾"
+    },
+    {
+      "id": "call-02",
+      "start": 9.84,
+      "end": 12.64,
+      "sectionId": "section-1",
+      "text": "マヨらせて～！"
+    },
+    {
+      "id": "call-03",
+      "start": 13.92,
+      "end": 15.48,
+      "sectionId": "section-1",
+      "text": "う～～～～マヨ！"
+    },
+    {
+      "id": "call-04",
+      "start": 16.64,
+      "end": 18.4,
+      "sectionId": "section-1",
+      "text": "マヨマヨちゅっちゅっ♡"
+    },
+    {
+      "id": "call-05",
+      "start": 19.4,
+      "end": 21.0,
+      "sectionId": "section-1",
+      "text": "う～～～～マヨ！"
+    },
+    {
+      "id": "call-06",
+      "start": 22.12,
+      "end": 23.72,
+      "sectionId": "section-1",
+      "text": "マヨちゅっちゅっ♡"
+    },
+    {
+      "id": "call-07",
+      "start": 35.2,
+      "end": 35.8,
+      "sectionId": "section-1",
+      "text": "マヨ"
+    },
+    {
+      "id": "call-08",
+      "start": 36.56,
+      "end": 37.16,
+      "sectionId": "section-1",
+      "text": "マヨ"
+    },
+    {
+      "id": "call-09",
+      "start": 37.96,
+      "end": 38.66,
+      "sectionId": "section-1",
+      "text": "マヨ"
+    },
+    {
+      "id": "call-10",
+      "start": 39.24,
+      "end": 39.84,
+      "sectionId": "section-1",
+      "text": "マヨ"
+    },
+    {
+      "id": "call-11",
+      "start": 39.92,
+      "end": 42.88,
+      "sectionId": "section-1",
+      "text": "マヨ！マヨ！マヨ！マヨ！"
+    },
+    {
+      "id": "call-12",
+      "start": 51.24,
+      "end": 53.92,
+      "sectionId": "section-1",
+      "text": "合言葉はメイクマヨちゅっ"
+    },
+    {
+      "id": "call-13",
+      "start": 55.12,
+      "end": 57.92,
+      "sectionId": "section-1",
+      "text": "う～～～マヨ！"
+    },
+    {
+      "id": "call-14",
+      "start": 59.2,
+      "end": 60.72,
+      "sectionId": "section-1",
+      "text": "う～～～マヨ！"
+    },
+    {
+      "id": "call-15",
+      "start": 61.88,
+      "end": 63.6,
+      "sectionId": "section-1",
+      "text": "う～～～マヨ！"
+    },
+    {
+      "id": "call-16",
+      "start": 68.24,
+      "end": 69.36,
+      "sectionId": "section-1",
+      "text": "ふっふ～！"
+    },
+    {
+      "id": "call-17",
+      "start": 70.12,
+      "end": 71.88,
+      "sectionId": "section-1",
+      "text": "う～～～マヨ！"
+    },
+    {
+      "id": "call-18",
+      "start": 72.8,
+      "end": 74.72,
+      "sectionId": "section-1",
+      "text": "う～～～マヨ！"
+    },
+    {
+      "id": "call-19",
+      "start": 77.76,
+      "end": 78.88,
+      "sectionId": "section-1",
+      "text": "マヨマヨ♡"
+    },
+    {
+      "id": "call-20",
+      "start": 81.12,
+      "end": 82.64,
+      "sectionId": "section-1",
+      "text": "う～～～～マヨ！"
+    },
+    {
+      "id": "call-21",
+      "start": 83.76,
+      "end": 85.64,
+      "sectionId": "section-1",
+      "text": "マヨマヨちゅっちゅっ♡"
+    },
+    {
+      "id": "call-22",
+      "start": 86.56,
+      "end": 88.32,
+      "sectionId": "section-1",
+      "text": "う～～～～マヨ！"
+    },
+    {
+      "id": "call-23",
+      "start": 89.28,
+      "end": 90.88,
+      "sectionId": "section-1",
+      "text": "マヨちゅっちゅっ♡"
+    },
+    {
+      "id": "call-24",
+      "start": 144.64,
+      "end": 149.96,
+      "sectionId": "section-2",
+      "text": "味も、形も"
+    },
+    {
+      "id": "call-25",
+      "start": 150.08,
+      "end": 155.0,
+      "sectionId": "section-2",
+      "text": "共に手を取って"
+    },
+    {
+      "id": "call-26",
+      "start": 160.64,
+      "end": 163.28,
+      "sectionId": "section-2",
+      "text": "マヨネーズ！マヨネーズ！"
+    },
+    {
+      "id": "call-27",
+      "start": 163.4,
+      "end": 166.76,
+      "sectionId": "section-2",
+      "text": "マヨネーズ！ばんざーーーーい！"
+    },
+    {
+      "id": "call-28",
+      "start": 170.2,
+      "end": 171.96,
+      "sectionId": "section-2",
+      "text": "う～～～マヨ！"
+    },
+    {
+      "id": "call-29",
+      "start": 173.0,
+      "end": 174.88,
+      "sectionId": "section-2",
+      "text": "う～～～マヨ！"
+    },
+    {
+      "id": "call-30",
+      "start": 179.36,
+      "end": 180.44,
+      "sectionId": "section-2",
+      "text": "ふっふ～！"
+    },
+    {
+      "id": "call-31",
+      "start": 181.12,
+      "end": 183.04,
+      "sectionId": "section-2",
+      "text": "う～～～マヨ！"
+    },
+    {
+      "id": "call-32",
+      "start": 183.92,
+      "end": 185.72,
+      "sectionId": "section-2",
+      "text": "う～～～マヨ！"
+    },
+    {
+      "id": "call-33",
+      "start": 188.8,
+      "end": 189.8,
+      "sectionId": "section-2",
+      "text": "マヨマヨ♡"
+    },
+    {
+      "id": "call-34",
+      "start": 197.6,
+      "end": 199.28,
+      "sectionId": "section-2",
+      "text": "う～～～～マヨ！"
+    },
+    {
+      "id": "call-35",
+      "start": 200.4,
+      "end": 202.16,
+      "sectionId": "section-2",
+      "text": "マヨマヨちゅっちゅっ♡"
+    },
+    {
+      "id": "call-36",
+      "start": 203.2,
+      "end": 205.0,
+      "sectionId": "section-2",
+      "text": "う～～～～マヨ！"
+    },
+    {
+      "id": "call-37",
+      "start": 205.92,
+      "end": 207.52,
+      "sectionId": "section-2",
+      "text": "マヨちゅっちゅっ♡"
+    }
+  ]
+}
