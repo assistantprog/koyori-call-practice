@@ -1,0 +1,124 @@
+{
+  "song": {
+    "id": "mofumofu-wa-seigi",
+    "title": "もふもふは正義",
+    "artist": "博衣こより",
+    "youtubeVideoId": "IGXIS3hIebQ",
+    "thumbnail": "data/mohukoyo_Thumbnail.png",
+    "lyricsFile": "data/lyrics/mofumofu-wa-seigi.txt"
+  },
+  "sections": [
+    {
+      "id": "section-1",
+      "label": "区間1",
+      "start": 0,
+      "end": 75.6
+    },
+    {
+      "id": "section-2",
+      "label": "区間2",
+      "start": 75.61,
+      "end": 999999
+    }
+  ],
+  "calls": [
+    {
+      "id": "call-01",
+      "start": 18.04,
+      "end": 19.4,
+      "sectionId": "section-1",
+      "text": "もふもふ もふもふ～"
+    },
+    {
+      "id": "call-02",
+      "start": 22.04,
+      "end": 23.52,
+      "sectionId": "section-1",
+      "text": "もふもふもふもふ"
+    },
+    {
+      "id": "call-03",
+      "start": 25.56,
+      "end": 27.16,
+      "sectionId": "section-1",
+      "text": "もふもふ もふ～"
+    },
+    {
+      "id": "call-04",
+      "start": 30.48,
+      "end": 31.96,
+      "sectionId": "section-1",
+      "text": "こよ～こよ～"
+    },
+    {
+      "id": "call-05",
+      "start": 32.32,
+      "end": 33.72,
+      "sectionId": "section-1",
+      "text": "こよよよ こよ～"
+    },
+    {
+      "id": "call-06",
+      "start": 38.08,
+      "end": 39.68,
+      "sectionId": "section-1",
+      "text": "こよ～ こよ～"
+    },
+    {
+      "id": "call-07",
+      "start": 39.96,
+      "end": 41.72,
+      "sectionId": "section-1",
+      "text": "こよ～ こよ～"
+    },
+    {
+      "id": "call-08",
+      "start": 78.48,
+      "end": 79.96,
+      "sectionId": "section-2",
+      "text": "もふもふ もふもふ～"
+    },
+    {
+      "id": "call-09",
+      "start": 82.36,
+      "end": 83.88,
+      "sectionId": "section-2",
+      "text": "もふもふもふもふ"
+    },
+    {
+      "id": "call-10",
+      "start": 85.96,
+      "end": 87.6,
+      "sectionId": "section-2",
+      "text": "もふもふ もふ～"
+    },
+    {
+      "id": "call-11",
+      "start": 90.92,
+      "end": 92.56,
+      "sectionId": "section-2",
+      "text": "こよ～ こよ～"
+    },
+    {
+      "id": "call-12",
+      "start": 92.88,
+      "end": 94.24,
+      "sectionId": "section-2",
+      "text": "こよ～ こよ～"
+    },
+    {
+      "id": "call-13",
+      "start": 98.56,
+      "end": 100.08,
+      "sectionId": "section-2",
+      "text": "こよ～ こよ～"
+    },
+    {
+      "id": "call-14",
+      "start": 100.4,
+      "end": 102.6,
+      "sectionId": "section-2",
+      "text": "こよよよよよ こよよよよよよ"
+    }
+  ]
+}

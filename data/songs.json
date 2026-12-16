@@ -21,7 +21,7 @@
     "id": "nan-game",
     "title": "NaN GAME",
     "artist": "博衣こより",
-    "callAmount": "medium",
+    "callAmount": "high",
     "soloLivePrediction": "likely",
     "youtubeVideoId": "W3Gl0bSvwTU",
     "dataFile": "data/songs/nan-game.json"
@@ -57,7 +57,7 @@
     "id": "rising-acid",
     "title": "RISING 酸",
     "artist": "博衣こより",
-    "callAmount": "low",
+    "callAmount": "medium",
     "soloLivePrediction": "likely",
     "youtubeVideoId": "WOZTqdQ6bnE",
     "dataFile": "data/songs/rising-acid.json"
@@ -106,5 +106,14 @@
     "soloLivePrediction": "likely",
     "youtubeVideoId": "Iapcvf2wt3E",
     "dataFile": "data/songs/voice.json"
+  },
+  {
+    "id": "mofumofu-wa-seigi",
+    "title": "もふもふは正義",
+    "artist": "博衣こより",
+    "callAmount": "medium",
+    "soloLivePrediction": "likely",
+    "youtubeVideoId": "IGXIS3hIebQ",
+    "dataFile": "data/songs/mofumofu-wa-seigi.json"
   }
 ]
