@@ -8,11 +8,61 @@
     "lyricsFile": "data/lyrics/pink-ni-nacchae.txt"
   },
   "sections": [
-    { "id": "section-1", "label": "区間1", "start": 0, "end": 55.84 },
-    { "id": "section-2", "label": "区間2", "start": 55.85, "end": 999999 }
+    {
+      "id": "section-1",
+      "label": "区間1",
+      "start": 0,
+      "end": 55.84
+    },
+    {
+      "id": "section-2",
+      "label": "区間2",
+      "start": 55.85,
+      "end": 999999
+    }
   ],
   "calls": [
-    { "id": "call-01", "start": 45.32, "end": 50.80, "sectionId": "section-1", "text": "ピンク色の頭は世界を救う" },
-    { "id": "call-02", "start": 146.28, "end": 151.84, "sectionId": "section-2", "text": "ピンク色の頭は世界を救う" }
+    {
+      "id": "call-03",
+      "start": 28.96,
+      "end": 30.3,
+      "sectionId": "section-1",
+      "text": "はい ハッピー"
+    },
+    {
+      "id": "call-04",
+      "start": 33.36,
+      "end": 35.2,
+      "sectionId": "section-1",
+      "text": "はくい"
+    },
+    {
+      "id": "call-01",
+      "start": 47.84,
+      "end": 50.8,
+      "sectionId": "section-1",
+      "text": "世界を救う"
+    },
+    {
+      "id": "call-05",
+      "start": 109.8,
+      "end": 111.24,
+      "sectionId": "section-2",
+      "text": "はい ハッピー"
+    },
+    {
+      "id": "call-06",
+      "start": 114.16,
+      "end": 115.96,
+      "sectionId": "section-2",
+      "text": "はくい"
+    },
+    {
+      "id": "call-02",
+      "start": 149.0,
+      "end": 151.84,
+      "sectionId": "section-2",
+      "text": "世界を救う"
+    }
   ]
 }
